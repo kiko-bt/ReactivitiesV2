@@ -7,8 +7,9 @@ import {
   MenuItem,
   MenuList,
   Typography,
-  Button,
 } from '@mui/material';
+import { NavLink } from 'react-router';
+import MenuItemLink from '../shared/components/MenuItemLink';
 
 const medium = '@media (max-width:1032px)';
 const small = '@media (max-width:480px)';
@@ -21,11 +22,7 @@ const linkSx = {
   [small]: { fontSize: '0.85rem', px: 1.5 },
 } as const;
 
-type Props = {
-  openForm: () => void;
-};
-
-export default function NavBar({ openForm }: Props) {
+export default function NavBar() {
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar
@@ -48,6 +45,8 @@ export default function NavBar({ openForm }: Props) {
           >
             <MenuList sx={{ [small]: { py: 0 } }}>
               <MenuItem
+                component={NavLink}
+                to="/"
                 sx={{
                   display: 'flex',
                   gap: 2,
@@ -79,22 +78,12 @@ export default function NavBar({ openForm }: Props) {
                 },
               }}
             >
-              <MenuItem sx={linkSx}>Activities</MenuItem>
-              <MenuItem sx={linkSx}>About</MenuItem>
-              <MenuItem sx={linkSx}>Contact</MenuItem>
+              <MenuItemLink to="/activities">Activities</MenuItemLink>
+              <MenuItemLink to="/createActivity">Create Activity</MenuItemLink>
             </MenuList>
-            <Button
-              size="large"
-              variant="contained"
-              color="warning"
-              sx={{
-                [medium]: { fontSize: '0.8rem' },
-                [small]: { fontSize: '0.75rem', px: 1.5, py: 0.5 },
-              }}
-              onClick={openForm}
-            >
-              Create activity
-            </Button>
+            <MenuList sx={{ [small]: { py: 0 } }}>
+              <MenuItem sx={linkSx}>User Menu</MenuItem>
+            </MenuList>
           </Toolbar>
         </Container>
       </AppBar>
