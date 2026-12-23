@@ -1,5 +1,6 @@
 import { Grid } from '@mui/material';
 import ActivityList from './ActivityList';
+import ActivityFilters from './ActivityFilters';
 
 export default function ActivityDashboard() {
   return (
@@ -7,7 +8,9 @@ export default function ActivityDashboard() {
       <Grid size={7}>
         <ActivityList />
       </Grid>
-      <Grid size={5}>Activity filters go here</Grid>
+      <Grid size={4}>
+        <ActivityFilters />
+      </Grid>
     </Grid>
   );
 }
